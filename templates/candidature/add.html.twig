@@ -1,0 +1,11 @@
+{% extends 'template_job.html.twig' %}
+{% block title %} 
+  {{ parent() }} - Création d'une nouvelle candidature
+{% endblock %}
+{% block contenu %}
+  <h4>Déposer Candidature</h4>
+  {{ form_start(form) }} 
+  {{ form_widget(form) }}
+  {{ form_end(form) }}  
+
+{% endblock %}

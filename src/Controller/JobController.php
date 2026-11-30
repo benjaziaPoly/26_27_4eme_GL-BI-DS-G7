@@ -2,9 +2,11 @@
 
 namespace App\Controller;
 
+use App\Entity\Candidature;
 use App\Entity\Job;
 use App\Entity\Image;
 use App\Repository\JobRepository;
+use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,6 +32,15 @@ final class JobController extends AbstractController
     $img->setUrl('https://www.esiee-it.fr/sites/default/files/2026-08/pourquoi-ia-ne-remplacera-pas-les-developpeurs.webp');
     $img->setAlt('description image 1');
     $job->setImage($img);
+    //---------------------------------------------
+    // ajout des Candidatures 
+    $candidature1= new Candidature();
+    $candidature1->setCandidat("ALi ben salem");
+    $candidature1->setContenu("Ingenieur en info cyber");
+    $candidature1->setDate(new DateTime());
+    $candidature1->setJob($job);
+    
+    $em->persist($candidature1);
 
     //save 
     $em->persist($job);
